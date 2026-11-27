@@ -6,9 +6,7 @@
   <title>Convite de Natal</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       min-height: 100vh;
@@ -16,69 +14,55 @@
       padding: 24px 16px;
       display: grid;
       place-items: center;
-      overflow-x: hidden;
+      overflow: hidden;
       color: #fff8e7;
       font-family: Georgia, "Times New Roman", serif;
       text-align: center;
-      background:
-        radial-gradient(ellipse at bottom, #236044 0%, #103b2b 55%, #071d18 100%);
+      background: radial-gradient(ellipse at bottom, #236044, #103b2b 58%, #071d18);
     }
 
-    /* Neve feita com CSS */
-    body::before,
-    body::after {
+    body::before, body::after {
       content: "";
       position: fixed;
       inset: -100% 0 0;
-      z-index: 0;
       pointer-events: none;
       background-image:
         radial-gradient(3px 3px at 30px 40px, white 98%, transparent),
         radial-gradient(2px 2px at 120px 170px, white 98%, transparent),
         radial-gradient(3px 3px at 220px 90px, white 98%, transparent),
-        radial-gradient(2px 2px at 310px 230px, white 98%, transparent),
-        radial-gradient(3px 3px at 400px 140px, white 98%, transparent);
-      background-size: 450px 300px;
+        radial-gradient(2px 2px at 310px 230px, white 98%, transparent);
+      background-size: 400px 300px;
       animation: nevar 12s linear infinite;
     }
 
     body::after {
-      opacity: 0.5;
-      background-size: 320px 240px;
+      opacity: .5;
+      background-size: 300px 240px;
       animation-duration: 18s;
-      animation-delay: -7s;
     }
 
     @keyframes nevar {
-      from { transform: translateY(0); }
       to { transform: translateY(100vh); }
     }
 
     .cartao {
       position: relative;
       z-index: 1;
-      width: min(100%, 460px);
-      padding: 30px 24px;
+      width: min(100%, 440px);
+      padding: 34px 24px;
       border: 1px solid #e9ce84;
       border-radius: 26px;
       background: linear-gradient(145deg, #1d593c, #123c2b);
       box-shadow: 0 0 35px #f3d58a33, 0 20px 60px #0008;
-      animation: surgir 900ms ease-out both;
+      animation: surgir .8s ease-out both;
     }
 
     @keyframes surgir {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(0.97);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .luzes {
-      margin-bottom: 18px;
       font-family: sans-serif;
       font-size: 22px;
       letter-spacing: 5px;
@@ -86,13 +70,13 @@
     }
 
     @keyframes piscar {
-      from { filter: brightness(0.75); }
-      to { filter: brightness(1.5); }
+      to { filter: brightness(1.6); }
     }
 
     .arvore {
       display: inline-block;
-      font-size: 68px;
+      margin-top: 18px;
+      font-size: 72px;
       animation: balancar 2.5s ease-in-out infinite;
     }
 
@@ -107,87 +91,29 @@
       font-size: clamp(32px, 8vw, 44px);
     }
 
-    .introducao {
-      line-height: 1.7;
-    }
+    p { line-height: 1.7; }
 
-    details {
-      margin-top: 22px;
-    }
-
-    summary {
+    .botao {
       display: inline-block;
-      padding: 13px 20px;
-      border-radius: 999px;
-      background: #f3d58a;
-      color: #173526;
-      font-weight: bold;
-      cursor: pointer;
-      list-style: none;
-      transition: transform 180ms ease, box-shadow 180ms ease;
-    }
-
-    summary::-webkit-details-marker {
-      display: none;
-    }
-
-    summary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 18px #0005;
-    }
-
-    .conteudo {
-      padding-top: 16px;
-      animation: surgir 600ms ease-out;
-    }
-
-    .detalhes {
-      margin: 18px 0;
-      padding: 15px;
-      border-radius: 14px;
-      background: #ffffff12;
-      line-height: 1.9;
-    }
-
-    .botao-whatsapp {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 12px 18px;
+      margin-top: 16px;
+      padding: 13px 21px;
       border-radius: 999px;
       background: #f3d58a;
       color: #173526;
       font-weight: bold;
       text-decoration: none;
-      transition: transform 180ms ease, box-shadow 180ms ease;
+      transition: transform .2s, box-shadow .2s;
     }
 
-    .botao-whatsapp:hover {
+    .botao:hover {
       transform: translateY(-3px);
       box-shadow: 0 6px 18px #0005;
     }
 
-    .assinatura {
-      margin-top: 20px;
-      color: #f3d58a;
-      font-style: italic;
-    }
-
-    @media (max-width: 360px) {
-      .cartao {
-        padding: 24px 18px;
-      }
-
-      .luzes {
-        font-size: 18px;
-        letter-spacing: 3px;
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
-        animation-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
         animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
       }
     }
   </style>
@@ -197,45 +123,9 @@
   <main class="cartao">
     <div class="luzes" aria-hidden="true">🔴 🟡 🟢 🔴 🟡</div>
     <div class="arvore" aria-hidden="true">🎄</div>
-
-    <h1>Nosso Natal</h1>
-    <p class="introducao">
-      Uma noite especial fica ainda melhor com a família reunida.
-    </p>
-
-    <details>
-      <summary>✨ Abrir convite ✨</summary>
-
-      <div class="conteudo">
-        <p>
-          Com muito carinho, convidamos você e sua familia para celebrar o Natal
-          com a nossa família!
-        </p>
-
-        <div class="detalhes">
-          📅 <strong>24 de dezembro</strong><br>
-          🕗 <strong>Às 20h</strong><br>
-          📍 <strong>R. João Maiolino nº 1344 Universitario</strong><br>
-          ⚠️ <strong>Trazer o que for beber + um prato doce e/ou salgado</strong>
-        </div>
-
-        <p>
-          Esperamos vocês para uma noite cheia de alegria,
-          amor e boas lembranças! 🎁
-        </p>
-
-        <a
-          class="botao-whatsapp"
-          href="https://wa.me/?text=Confirmo%20presen%C3%A7a%20no%20Natal!"
-          target="_blank"
-          rel="noopener"
-        >
-          Confirmar pelo WhatsApp
-        </a>
-
-        <div class="assinatura">Com carinho, Bê e Yo❤️</div>
-      </div>
-    </details>
+    <h1>Você está convidado!</h1>
+    <p>Temos uma noite especial para celebrar com você.</p>
+    <a class="botao" href="convite.html">✨ Abrir convite ✨</a>
   </main>
 </body>
 </html>
