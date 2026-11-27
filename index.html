@@ -3,64 +3,90 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nosso Natal</title>
+  <title>Convite de Natal</title>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       min-height: 100vh;
       margin: 0;
+      padding: 24px 16px;
       display: grid;
       place-items: center;
-      overflow: hidden;
-      padding: 24px;
+      overflow-x: hidden;
       color: #fff8e7;
-      font-family: Georgia, serif;
+      font-family: Georgia, "Times New Roman", serif;
       text-align: center;
       background:
-        radial-gradient(ellipse at bottom, #246145 0%, #102f25 55%, #081c19 100%);
+        radial-gradient(ellipse at bottom, #236044 0%, #103b2b 55%, #071d18 100%);
     }
 
-    .neve {
+    /* Neve feita com CSS */
+    body::before,
+    body::after {
+      content: "";
       position: fixed;
-      top: -20px;
-      z-index: 2;
-      color: white;
+      inset: -100% 0 0;
+      z-index: 0;
       pointer-events: none;
-      animation: cair linear infinite;
+      background-image:
+        radial-gradient(3px 3px at 30px 40px, white 98%, transparent),
+        radial-gradient(2px 2px at 120px 170px, white 98%, transparent),
+        radial-gradient(3px 3px at 220px 90px, white 98%, transparent),
+        radial-gradient(2px 2px at 310px 230px, white 98%, transparent),
+        radial-gradient(3px 3px at 400px 140px, white 98%, transparent);
+      background-size: 450px 300px;
+      animation: nevar 12s linear infinite;
     }
 
-    @keyframes cair {
-      to { transform: translateY(110vh) rotate(360deg); }
+    body::after {
+      opacity: 0.5;
+      background-size: 320px 240px;
+      animation-duration: 18s;
+      animation-delay: -7s;
+    }
+
+    @keyframes nevar {
+      from { transform: translateY(0); }
+      to { transform: translateY(100vh); }
     }
 
     .cartao {
       position: relative;
       z-index: 1;
-      width: min(100%, 440px);
-      padding: 34px 26px;
+      width: min(100%, 460px);
+      padding: 30px 24px;
       border: 1px solid #e9ce84;
       border-radius: 26px;
       background: linear-gradient(145deg, #1d593c, #123c2b);
       box-shadow: 0 0 35px #f3d58a33, 0 20px 60px #0008;
-      animation: aparecer 1s ease-out;
+      animation: surgir 900ms ease-out both;
     }
 
-    @keyframes aparecer {
-      from { opacity: 0; transform: translateY(20px) scale(.96); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes surgir {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .luzes {
       margin-bottom: 18px;
+      font-family: sans-serif;
       font-size: 22px;
-      letter-spacing: 8px;
-      animation: piscar 1.4s infinite alternate;
+      letter-spacing: 5px;
+      animation: piscar 1.4s ease-in-out infinite alternate;
     }
 
     @keyframes piscar {
-      from { filter: brightness(.75); }
+      from { filter: brightness(0.75); }
       to { filter: brightness(1.5); }
     }
 
@@ -78,104 +104,137 @@
     h1 {
       margin: 12px 0;
       color: #f3d58a;
-      font-size: clamp(30px, 8vw, 42px);
+      font-size: clamp(32px, 8vw, 44px);
     }
 
-    p { line-height: 1.7; }
-
-    .detalhes {
-      margin: 22px 0;
-      padding: 14px;
-      border-radius: 14px;
-      background: #ffffff12;
+    .introducao {
+      line-height: 1.7;
     }
 
-    button, .botao-whatsapp {
+    details {
+      margin-top: 22px;
+    }
+
+    summary {
       display: inline-block;
-      margin: 8px 4px;
-      padding: 12px 18px;
-      border: 0;
+      padding: 13px 20px;
       border-radius: 999px;
       background: #f3d58a;
       color: #173526;
-      font: bold 15px Georgia, serif;
-      text-decoration: none;
+      font-weight: bold;
       cursor: pointer;
-      transition: transform .2s, box-shadow .2s;
+      list-style: none;
+      transition: transform 180ms ease, box-shadow 180ms ease;
     }
 
-    button:hover, .botao-whatsapp:hover {
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary:hover {
       transform: translateY(-3px);
       box-shadow: 0 6px 18px #0005;
     }
 
-    #mensagem {
-      display: none;
-      animation: aparecer .7s ease-out;
+    .conteudo {
+      padding-top: 16px;
+      animation: surgir 600ms ease-out;
     }
 
-    #mensagem.visivel { display: block; }
+    .detalhes {
+      margin: 18px 0;
+      padding: 15px;
+      border-radius: 14px;
+      background: #ffffff12;
+      line-height: 1.9;
+    }
+
+    .botao-whatsapp {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: #f3d58a;
+      color: #173526;
+      font-weight: bold;
+      text-decoration: none;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .botao-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px #0005;
+    }
 
     .assinatura {
-      margin-top: 22px;
+      margin-top: 20px;
       color: #f3d58a;
       font-style: italic;
+    }
+
+    @media (max-width: 360px) {
+      .cartao {
+        padding: 24px 18px;
+      }
+
+      .luzes {
+        font-size: 18px;
+        letter-spacing: 3px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
 
 <body>
   <main class="cartao">
-    <div class="luzes">🔴 🟡 🟢 🔴 🟡</div>
-    <div class="arvore">🎄</div>
+    <div class="luzes" aria-hidden="true">🔴 🟡 🟢 🔴 🟡</div>
+    <div class="arvore" aria-hidden="true">🎄</div>
 
-    <h1>Nosso Natal!!</h1>
-    <p>Uma noite especial fica ainda melhor com a família reunida.</p>
+    <h1>Nosso Natal</h1>
+    <p class="introducao">
+      Uma noite especial fica ainda melhor com a família reunida.
+    </p>
 
-    <button id="abrir" onclick="abrirConvite()">✨ Abrir convite ✨</button>
+    <details>
+      <summary>✨ Abrir convite ✨</summary>
 
-    <section id="mensagem">
-      <p>
-        Convidamos você e sua familia para celebrar o Natal
-        com a nossa família!
-      </p>
+      <div class="conteudo">
+        <p>
+          Com muito carinho, convidamos você para celebrar o Natal
+          com a nossa família!
+        </p>
 
-      <div class="detalhes">
-        📅 <strong>24 de dezembro</strong>
-        🕗 <strong>Às 19h</strong><br>
-        📍 <strong>R. João Maiolino nº 1344 Universitário</strong>
-      	⚠️ <strong>Trazer um prato doce e um salgado por familia</strong>
+        <div class="detalhes">
+          📅 <strong>24 de dezembro</strong><br>
+          🕗 <strong>Às 20h</strong><br>
+          📍 <strong>Na casa da família</strong>
+        </div>
+
+        <p>
+          Esperamos você para uma noite cheia de alegria,
+          amor e boas lembranças! 🎁
+        </p>
+
+        <a
+          class="botao-whatsapp"
+          href="https://wa.me/?text=Confirmo%20presen%C3%A7a%20no%20Natal!"
+          target="_blank"
+          rel="noopener"
+        >
+          Confirmar pelo WhatsApp
+        </a>
+
+        <div class="assinatura">Com carinho, Família Sobrenome ❤️</div>
       </div>
-
-      <p>Esperamos vocês para uma noite cheia de alegria, amor e boas lembranças! 🎁</p>
-
-      <a class="botao-whatsapp"
-         href="https://wa.me/?text=Confirmo%20presen%C3%A7a%20no%20Natal!">
-        Confirmar pelo WhatsApp
-      </a>
-
-      <div class="assinatura">Com carinho, Bê e Yo ❤️</div>
-    </section>
+    </details>
   </main>
-
-  <script>
-    function abrirConvite() {
-      document.getElementById("mensagem").classList.add("visivel");
-      document.getElementById("abrir").style.display = "none";
-    }
-
-    // Cria flocos de neve em posições e velocidades variadas.
-    for (let i = 0; i < 35; i++) {
-      const floco = document.createElement("div");
-      floco.className = "neve";
-      floco.textContent = "❄";
-      floco.style.left = Math.random() * 100 + "vw";
-      floco.style.opacity = 0.4 + Math.random() * 0.6;
-      floco.style.fontSize = 10 + Math.random() * 18 + "px";
-      floco.style.animationDuration = 5 + Math.random() * 8 + "s";
-      floco.style.animationDelay = -Math.random() * 10 + "s";
-      document.body.appendChild(floco);
-    }
-  </script>
 </body>
 </html>
