@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nosso Natal</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      padding: 24px;
+      color: #fff8e7;
+      font-family: Georgia, serif;
+      text-align: center;
+      background:
+        radial-gradient(ellipse at bottom, #246145 0%, #102f25 55%, #081c19 100%);
+    }
+
+    .neve {
+      position: fixed;
+      top: -20px;
+      z-index: 2;
+      color: white;
+      pointer-events: none;
+      animation: cair linear infinite;
+    }
+
+    @keyframes cair {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+
+    .cartao {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 440px);
+      padding: 34px 26px;
+      border: 1px solid #e9ce84;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #1d593c, #123c2b);
+      box-shadow: 0 0 35px #f3d58a33, 0 20px 60px #0008;
+      animation: aparecer 1s ease-out;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: translateY(20px) scale(.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .luzes {
+      margin-bottom: 18px;
+      font-size: 22px;
+      letter-spacing: 8px;
+      animation: piscar 1.4s infinite alternate;
+    }
+
+    @keyframes piscar {
+      from { filter: brightness(.75); }
+      to { filter: brightness(1.5); }
+    }
+
+    .arvore {
+      display: inline-block;
+      font-size: 68px;
+      animation: balancar 2.5s ease-in-out infinite;
+    }
+
+    @keyframes balancar {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+
+    h1 {
+      margin: 12px 0;
+      color: #f3d58a;
+      font-size: clamp(30px, 8vw, 42px);
+    }
+
+    p { line-height: 1.7; }
+
+    .detalhes {
+      margin: 22px 0;
+      padding: 14px;
+      border-radius: 14px;
+      background: #ffffff12;
+    }
+
+    button, .botao-whatsapp {
+      display: inline-block;
+      margin: 8px 4px;
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 999px;
+      background: #f3d58a;
+      color: #173526;
+      font: bold 15px Georgia, serif;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    button:hover, .botao-whatsapp:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px #0005;
+    }
+
+    #mensagem {
+      display: none;
+      animation: aparecer .7s ease-out;
+    }
+
+    #mensagem.visivel { display: block; }
+
+    .assinatura {
+      margin-top: 22px;
+      color: #f3d58a;
+      font-style: italic;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="cartao">
+    <div class="luzes">🔴 🟡 🟢 🔴 🟡</div>
+    <div class="arvore">🎄</div>
+
+    <h1>Nosso Natal!!</h1>
+    <p>Uma noite especial fica ainda melhor com a família reunida.</p>
+
+    <button id="abrir" onclick="abrirConvite()">✨ Abrir convite ✨</button>
+
+    <section id="mensagem">
+      <p>
+        Convidamos você e sua familia para celebrar o Natal
+        com a nossa família!
+      </p>
+
+      <div class="detalhes">
+        📅 <strong>24 de dezembro</strong>
+        🕗 <strong>Às 19h</strong><br>
+        📍 <strong>R. João Maiolino nº 1344 Universitário</strong>
+      	⚠️ <strong>Trazer um prato doce e um salgado por familia</strong>
+      </div>
+
+      <p>Esperamos vocês para uma noite cheia de alegria, amor e boas lembranças! 🎁</p>
+
+      <a class="botao-whatsapp"
+         href="https://wa.me/?text=Confirmo%20presen%C3%A7a%20no%20Natal!">
+        Confirmar pelo WhatsApp
+      </a>
+
+      <div class="assinatura">Com carinho, Bê e Yo ❤️</div>
+    </section>
+  </main>
+
+  <script>
+    function abrirConvite() {
+      document.getElementById("mensagem").classList.add("visivel");
+      document.getElementById("abrir").style.display = "none";
+    }
+
+    // Cria flocos de neve em posições e velocidades variadas.
+    for (let i = 0; i < 35; i++) {
+      const floco = document.createElement("div");
+      floco.className = "neve";
+      floco.textContent = "❄";
+      floco.style.left = Math.random() * 100 + "vw";
+      floco.style.opacity = 0.4 + Math.random() * 0.6;
+      floco.style.fontSize = 10 + Math.random() * 18 + "px";
+      floco.style.animationDuration = 5 + Math.random() * 8 + "s";
+      floco.style.animationDelay = -Math.random() * 10 + "s";
+      document.body.appendChild(floco);
+    }
+  </script>
+</body>
+</html>
